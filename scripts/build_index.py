@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
-"""papers/**/*.md の frontmatter から papers/index.yaml と README 論文リストを生成する。
+"""Generate papers/index.yaml and the README paper list from the frontmatter of papers/**/*.md.
 
-正は各論文ファイルの frontmatter。本スクリプトの出力（index.yaml / README の
-<!-- PAPER-LIST --> マーカー間）は生成物なので手編集しない。
+The frontmatter of each paper file is authoritative. This script's output
+(index.yaml and the region between the <!-- PAPER-LIST --> markers in the
+README) is generated output, so do not edit it by hand.
 """
 from __future__ import annotations
 
@@ -15,7 +16,7 @@ PAPERS_DIR = ROOT / "papers"
 INDEX_PATH = PAPERS_DIR / "index.yaml"
 README_PATH = ROOT / "README.md"
 
-# domain -> (番号, 日本語名)  taxonomy.md と一致させること
+# domain -> (number, English label); keep in sync with taxonomy.md
 DOMAINS: dict[str, tuple[str, str]] = {
     '01-foundations': ('01', 'Foundations and Surveys'),
     '02-perception-and-world-models': ('02', 'Perception and World Models'),
@@ -33,7 +34,7 @@ REQUIRED_FIELDS = ['arxiv_id', 'arxiv_version', 'title', 'authors', 'year', 'dom
 
 
 def parse_frontmatter(text: str) -> dict[str, str]:
-    """単純な key: value 形式の frontmatter をパースする（tags/authors のリスト一行形式含む）。"""
+    """Parse simple key: value frontmatter (including one-line list format for tags/authors)."""
     if not text.startswith("---"):
         return {}
     end = text.find("\n---", 3)
@@ -61,7 +62,7 @@ def collect() -> list[dict[str, str]]:
         fm["_path"] = path.relative_to(ROOT).as_posix()
         fm["_file_domain"] = path.parent.name
         papers.append(fm)
-    # 領域順 -> 年降順 -> タイトル順
+    # Domain order -> year descending -> title order
     papers.sort(key=lambda p: (DOMAINS.get(p.get("domain", ""), ("99", ""))[0],
                                -(int(p["year"]) if p.get("year", "").isdigit() else 0),
                                p.get("title", "")))
@@ -96,7 +97,7 @@ def main() -> int:
     INDEX_PATH.parent.mkdir(parents=True, exist_ok=True)
     INDEX_PATH.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # --- README 論文リスト ---
+    # --- README paper list ---
     if papers:
         sections: list[str] = []
         for domain, (num, label) in DOMAINS.items():
@@ -104,7 +105,7 @@ def main() -> int:
             if not items:
                 continue
             sections.append(f"### {num}. {label} (`{domain}`, {len(items)} papers)\n")
-            sections.append("| Year | Title | Authors | arXiv ID | Details |")
+            sections.append("| Year | Title | Author | arXiv ID | Details |")
             sections.append("|---|---|---|---|---|")
             for p in items:
                 authors = p.get("authors", "").strip("[]").replace('"', "")
@@ -118,18 +119,18 @@ def main() -> int:
                 )
             sections.append("")
         total = len(papers)
-        body = f"Papers: **{total}**\n\n" + "\n".join(sections).rstrip() + "\n"
+        body = f"Total registered papers: **{total}**\n\n" + "\n".join(sections).rstrip() + "\n"
     else:
-        body = "No papers have been added yet.\n"
+        body = "No papers registered yet. Run `/physical-investigate` to start the investigation.\n"
 
     readme = README_PATH.read_text(encoding="utf-8")
     pattern = re.compile(r"(<!-- PAPER-LIST:START -->\n).*?(\n<!-- PAPER-LIST:END -->)", re.S)
     if not pattern.search(readme):
-        print("ERROR: README.md に PAPER-LIST マーカーが見つかりません", file=sys.stderr)
+        print("ERROR: PAPER-LIST markers not found in README.md", file=sys.stderr)
         return 1
     README_PATH.write_text(pattern.sub(lambda m: m.group(1) + body.rstrip() + m.group(2), readme),
                            encoding="utf-8")
-    print(f"index.yaml / README を更新しました（{len(papers)}件）")
+    print(f"Updated index.yaml / README ({len(papers)} papers)")
     return 0
 
 

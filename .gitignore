@@ -1,8 +1,8 @@
-# 調査実行時の中間ファイル（候補台帳・割当表）はコミットしない
+# Do not commit intermediate files created during an investigation (candidate ledgers, assignment tables)
 working/
 __pycache__/
 
-# OS・環境固有ファイル・シークレット
+# OS- and environment-specific files and secrets
 .DS_Store
 .env
 .env.*

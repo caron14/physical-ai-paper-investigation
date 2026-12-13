@@ -1,44 +1,52 @@
-# AGENTS.md — 本リポジトリで作業する LLM への指示
+# AGENTS.md — Instructions for LLMs working in this repository
 
-本ファイルが本リポジトリにおける指示の正である（`CLAUDE.md` はこれを参照するだけ）。
-作業前に必ず `docs/taxonomy.md` と `docs/inclusion-criteria.md`、`templates/paper.md` を読むこと。
+This file is the authoritative source of instructions for this repository
+(`CLAUDE.md` merely references it).
+Before working, be sure to read `docs/taxonomy.md`, `docs/inclusion-criteria.md`, and `templates/paper.md`.
 
-## 1. 対象条件（必須）
+## 1. Eligibility criteria (mandatory)
 
-- 対象は **arXiv 論文のみ**。arXiv 以外の論文・記事は登録しない。
-- **Physical AI が主テーマ**の論文のみ。物理環境で動作するロボット／具身システム（実機ロボット、ドローン、モバイルロボット等）を対象とし、実機評価・実世界展開・実証された sim-to-real 転移のいずれかによる検証を伴う研究のみ。シミュレーションのみのベンチマーク／性能評価は、実機検証への接続が確認できない限り対象外。
-- PDF 本体は保存しない。`https://arxiv.org/abs/<arxiv_id>` へのリンクのみを記録する。
+- Only **arXiv papers** are eligible. Do not register papers or articles from sources other than arXiv.
+- Only papers whose **main theme is Physical AI**. Target robots / embodied systems operating in physical environments (real robots, drones, mobile robots, etc.), and only research accompanied by verification through real-robot evaluation, real-world deployment, or verified sim-to-real transfer. Simulation-only benchmarks / performance evaluations are out of scope unless a connection to real-robot verification can be confirmed.
+- Do not store PDF bodies. Record only links to `https://arxiv.org/abs/<arxiv_id>`.
 
-## 2. 真実性（必須・捏造禁止）
+## 2. Truthfulness (mandatory, no fabrication)
 
-- `arxiv_id` / タイトル / 著者 / 年は、arXiv の abs ページを実際に取得して確認してから書く。確認できない値は書かない。
-- 論文の主張・評価結果・数値は、abs ページ（必要なら本文）で確認できた範囲のみ記述する。未確認事項は「未確認」と明記し、推測で埋めない。
-  特に「実機で検証済み」と要約にない限り断定しない。シミュレーション結果を実機結果のように書かない。
-- 同じ `arxiv_id` の論文を二重に登録しない。追加前に `papers/index.yaml` と `papers/` 配下を検索して重複を確認する。
+- Fetch and verify the arXiv abs page before writing `arxiv_id` / title / authors / year. Do not write values that cannot be confirmed.
+- Describe a paper's claims, evaluation results, and numbers only within the scope confirmed on the abs page (and, if necessary, the full text). State unconfirmed items explicitly as "Not confirmed" and do not fill them by guessing.
+  In particular, do not assert "verified on real hardware" unless it is stated in the summary. Do not write simulation results as if they were real-hardware results.
+- Do not register the same `arxiv_id` twice. Before adding a paper, search `papers/index.yaml` and the `papers/` directory to check for duplicates.
 
-## 3. ファイル規約
+## 3. File conventions
 
-- 配置先：`papers/<domain>/<arxiv-id-without-version>-<english-slug>.md`
-- frontmatter（YAML）に必須項目：`arxiv_id`, `arxiv_version`, `title`, `authors`, `year`,
+- Location: `papers/<domain>/<arxiv-id-without-version>-<english-slug>.md`
+- Required frontmatter (YAML) fields: `arxiv_id`, `arxiv_version`, `title`, `authors`, `year`,
   `domain`, `robot_type`, `evidence_setting`, `tags`, `status`, `url`
-  - `robot_type` は `docs/taxonomy.md` の分類から1つ（複数種別にまたがる場合は `cross-cutting`）。
-  - `evidence_setting` は `docs/taxonomy.md` の分類から1つ（abs／本文で確認できた範囲のみ。未確認は推測しない）。
-- 本文は `templates/paper.md` の固定見出しをそのまま使う（見出し名を変更しない）。
-- `domain` は `docs/taxonomy.md` に定義された10領域のいずれか1つ。横断テーマは `tags` に入れる。
+  - `robot_type` is one category from `docs/taxonomy.md` (if it spans multiple types, use `cross-cutting`).
+  - `evidence_setting` is one category from `docs/taxonomy.md` (only within the scope confirmed in the abs page / full text. Do not guess unconfirmed items).
+- Body: use the fixed headings from `templates/paper.md` verbatim (do not change heading names).
+- `domain` is exactly one of the 10 domains defined in `docs/taxonomy.md`. Cross-cutting themes go in `tags`.
 
-## 4. Subagent を使った並列調査
+## 4. Parallel investigation using subagents
 
-- 調査は `docs/execution.md` の Wave 構成に従う：Scout（候補探索）→ Researcher（執筆）→ Verifier（検証）→ Integrator（集約）。
-- **README.md の論文リストと `papers/index.yaml` を編集できるのは統合担当（メインセッション）のみ。** Subagent は割り当てられた論文ファイルのみを書く（権限マトリクスは `docs/execution.md`）。
-- 集約は手編集せず `scripts/build_index.py` で生成し、`scripts/validate.py` で検証する。
+- Investigations follow the Wave structure in `docs/execution.md`: Scout (candidate search) -> Researcher (writing) -> Verifier (verification) -> Integrator (aggregation).
+- **Only the integrator (main session) may edit the README paper list and `papers/index.yaml`.** Subagents write only their assigned paper files (the authority matrix is in `docs/execution.md`).
+- Do not hand-edit aggregated output; generate it with `scripts/build_index.py` and validate it with `scripts/validate.py`.
 
-## 5. 実行コマンド（OpenCode）
+## 5. Execution commands (OpenCode)
 
-- `/physical-investigate <1領域あたり目標件数>` — 並列調査全体の起動（`.opencode/commands/physical-investigate.md`）
-- `/physical-aggregate` — index.yaml / README 論文リストの再生成と検証（`.opencode/commands/physical-aggregate.md`）
+- `/physical-investigate <target number of papers per domain>` — launch the overall parallel investigation (`.opencode/commands/physical-investigate.md`)
+- `/physical-aggregate` — regenerate the index.yaml / README paper list and validate it (`.opencode/commands/physical-aggregate.md`)
 
-## 6. 対象範囲の境界
+## 6. Scope boundaries
 
-- 汎用MLの運用・ライフサイクル管理（MLOps／LLMOps）や、特定産業の業務プロセスへの組み込み実証（Agentic AIの産業利用）が主テーマの論文は対象外とする。
-- 本リポジトリに登録するのは、ロボット／具身システムの能力自体、または実機での検証・展開そのものが主貢献の研究に限る。製造・農業・建設等の現場は対象となり得るが、中心が業務成果・導入知見の場合は対象外とする。
+- Papers whose main theme is generic ML operations/lifecycle management (MLOps/LLMOps) or embedding into a specific industry's business processes as a demonstrated case (industrial use of Agentic AI) are out of scope.
+- Register only research whose main contribution is a robot / embodied system's capability itself, or real-hardware verification / deployment itself. Field sites such as manufacturing, agriculture, and construction can be in scope, but if the focus is business outcomes or adoption insights, the paper is out of scope.
 
+## Language policy (mandatory)
+
+- All text in this repository must be written in English only. This applies to every tracked file: AGENTS.md/CLAUDE.md, README prose, docs/, templates/, .opencode/ definitions, scripts (comments, docstrings, and messages), configuration files, and paper summaries.
+- Do not leave Japanese (or other non-English) text in any tracked file. Render proper nouns that have no standard English form with their official English name or a romaji transliteration.
+- Write unconfirmed information as "Not confirmed"; never fill gaps by guessing.
+- Code identifiers, paths, commands, URLs, arXiv IDs, and original paper titles and author names remain unchanged.
+- Gitignored `working/` intermediates and `__pycache__/` are out of scope.
