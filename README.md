@@ -39,11 +39,11 @@ One paper per area, ranked by the strength and scale of its real-hardware eviden
 ## Papers
 
 <!-- PAPER-LIST:START -->
-Papers: **100**
+Total registered papers: **100**
 
 ### 01. Foundations and Surveys (`01-foundations`, 10 papers)
 
-| Year | Title | Authors | arXiv ID | Details |
+| Year | Title | Author | arXiv ID | Details |
 |---|---|---|---|---|
 | 2026 | Data Pyramid for Embodied Manipulation: A Survey | Yifan Ye et al. | [2607.24744](https://arxiv.org/abs/2607.24744) | [Details](papers/01-foundations/2607.24744-data-pyramid-for-embodied-manipulation-a-survey.md) |
 | 2026 | Embodied AI for Scientific Discovery: From Physical Action to Scientific Evidence | Wenhao Xu et al. | [2611.04371](https://arxiv.org/abs/2611.04371) | [Details](papers/01-foundations/2611.04371-embodied-ai-for-scientific-discovery-from-physical-action-to.md) |
@@ -58,7 +58,7 @@ Papers: **100**
 
 ### 02. Perception and World Models (`02-perception-and-world-models`, 10 papers)
 
-| Year | Title | Authors | arXiv ID | Details |
+| Year | Title | Author | arXiv ID | Details |
 |---|---|---|---|---|
 | 2026 | A Twin Knows What Pixels Don't: Video Generators as Physically Grounded Robot World Models | Chen Chen et al. | [2612.08422](https://arxiv.org/abs/2612.08422) | [Details](papers/02-perception-and-world-models/2612.08422-a-twin-knows-what-pixels-dont-video-generators-as-physica.md) |
 | 2026 | Co-GLANCE: Uncertainty-Aware Active Perception for Heterogeneous Robot Teaming | Michal P. Podolinsky et al. | [2606.09919](https://arxiv.org/abs/2606.09919) | [Details](papers/02-perception-and-world-models/2606.09919-co-glance-uncertainty-aware-active-perception-for-heterogene.md) |
@@ -73,7 +73,7 @@ Papers: **100**
 
 ### 03. Manipulation and Grasping (`03-manipulation-and-grasping`, 10 papers)
 
-| Year | Title | Authors | arXiv ID | Details |
+| Year | Title | Author | arXiv ID | Details |
 |---|---|---|---|---|
 | 2026 | A Conversational Framework for Human-Robot Collaborative Manipulation with Distributed Generative AI models | Arash Ghasemzadeh Kakroudi et al. | [2606.06061](https://arxiv.org/abs/2606.06061) | [Details](papers/03-manipulation-and-grasping/2606.06061-a-conversational-framework-for-human-robot-collaborative-man.md) |
 | 2026 | BLaFA: Bridging Language to 3D Functional Affordances for Dexterous Robotic Grasping in Tool Use | Fan Yang et al. | [2604.08410](https://arxiv.org/abs/2604.08410) | [Details](papers/03-manipulation-and-grasping/2604.08410-blafa-bridging-language-to-3d-functional-affordances-for-dex.md) |
@@ -88,7 +88,7 @@ Papers: **100**
 
 ### 04. Locomotion and Humanoids (`04-locomotion-and-humanoids`, 10 papers)
 
-| Year | Title | Authors | arXiv ID | Details |
+| Year | Title | Author | arXiv ID | Details |
 |---|---|---|---|---|
 | 2026 | FRoM-W1: Towards General Humanoid Whole-Body Control with Language Instructions | Peng Li et al. | [2601.12799](https://arxiv.org/abs/2601.12799) | [Details](papers/04-locomotion-and-humanoids/2601.12799-from-w1-towards-general-humanoid-whole-body-control-with-lan.md) |
 | 2026 | Locomotion Beyond Feet | Tae Hoon Yang et al. | [2601.03607](https://arxiv.org/abs/2601.03607) | [Details](papers/04-locomotion-and-humanoids/2601.03607-locomotion-beyond-feet.md) |
@@ -103,7 +103,7 @@ Papers: **100**
 
 ### 05. Navigation and Mobile Robots (`05-navigation-and-mobile-robots`, 10 papers)
 
-| Year | Title | Authors | arXiv ID | Details |
+| Year | Title | Author | arXiv ID | Details |
 |---|---|---|---|---|
 | 2026 | AgniNav: Configuration-Driven Cross-Embodiment Local Planning for Robot Navigation | Tianhao Zang et al. | [2606.10903](https://arxiv.org/abs/2606.10903) | [Details](papers/05-navigation-and-mobile-robots/2606.10903-agninav-configuration-driven-cross-embodiment-local-planning.md) |
 | 2026 | Can Causal Models Enhance Robot Navigation? Online Causal Adaptation for Real-Robot Navigation | Zhitao Liang et al. | [2606.15691](https://arxiv.org/abs/2606.15691) | [Details](papers/05-navigation-and-mobile-robots/2606.15691-can-causal-models-enhance-robot-navigation-online-causal-ada.md) |
@@ -118,7 +118,7 @@ Papers: **100**
 
 ### 06. Aerial, Underwater, and Field Robots (`06-aerial-underwater-field-robots`, 10 papers)
 
-| Year | Title | Authors | arXiv ID | Details |
+| Year | Title | Author | arXiv ID | Details |
 |---|---|---|---|---|
 | 2026 | An Autonomous Sea Turtle Robot that Follows Marine Animals | Zach J. Patterson et al. | [2602.21389](https://arxiv.org/abs/2602.21389) | [Details](papers/06-aerial-underwater-field-robots/2602.21389-an-autonomous-sea-turtle-robot-that-follows-marine-animals.md) |
 | 2026 | AsterNav: Autonomous Aerial Robot Navigation In Darkness Using Passive Computation | Deepak Singh et al. | [2601.17550](https://arxiv.org/abs/2601.17550) | [Details](papers/06-aerial-underwater-field-robots/2601.17550-asternav-autonomous-aerial-robot-navigation-in-darkness-usin.md) |
@@ -133,7 +133,7 @@ Papers: **100**
 
 ### 07. Vision-Language-Action Models (`07-vision-language-action`, 10 papers)
 
-| Year | Title | Authors | arXiv ID | Details |
+| Year | Title | Author | arXiv ID | Details |
 |---|---|---|---|---|
 | 2026 | Green-VLA: Staged Vision-Language-Action Model for Generalist Robots | I. Apanasevich et al. | [2602.00919](https://arxiv.org/abs/2602.00919) | [Details](papers/07-vision-language-action/2602.00919-green-vla-staged-vision-language-action-model-for-generalist.md) |
 | 2026 | PEAfowl: Perception-Enhanced Multi-View Vision-Language-Action for Bimanual Manipulation | Qingyu Fan et al. | [2601.17885](https://arxiv.org/abs/2601.17885) | [Details](papers/07-vision-language-action/2601.17885-peafowl-perception-enhanced-multi-view-vision-language-actio.md) |
@@ -148,7 +148,7 @@ Papers: **100**
 
 ### 08. Sim-to-Real and Robot Learning (`08-sim-to-real-and-robot-learning`, 10 papers)
 
-| Year | Title | Authors | arXiv ID | Details |
+| Year | Title | Author | arXiv ID | Details |
 |---|---|---|---|---|
 | 2026 | Approximate Imitation Learning for Event-based Quadrotor Flight in Cluttered Environments | Nico Messikommer et al. | [2603.07578](https://arxiv.org/abs/2603.07578) | [Details](papers/08-sim-to-real-and-robot-learning/2603.07578-approximate-imitation-learning-for-event-based-quadrotor-fli.md) |
 | 2026 | ExoGS: A 4D Real-to-Sim-to-Real Framework for Scalable Manipulation Data Collection | Yiming Wang et al. | [2601.18629](https://arxiv.org/abs/2601.18629) | [Details](papers/08-sim-to-real-and-robot-learning/2601.18629-exogs-a-4d-real-to-sim-to-real-framework-for-scalable-manipu.md) |
@@ -163,7 +163,7 @@ Papers: **100**
 
 ### 09. Safety and Human-Robot Interaction (`09-safety-and-human-robot-interaction`, 10 papers)
 
-| Year | Title | Authors | arXiv ID | Details |
+| Year | Title | Author | arXiv ID | Details |
 |---|---|---|---|---|
 | 2026 | "The Robot Was Listening to Me": Exploring Neurodivergent Users as Teachers in LLM-Powered Human-Robot Collaboration | Seungwan Jin et al. | [2612.09151](https://arxiv.org/abs/2612.09151) | [Details](papers/09-safety-and-human-robot-interaction/2612.09151-the-robot-was-listening-to-me-exploring-neurodivergent-users.md) |
 | 2026 | A Deployable Architecture for Robot-Mediated Tasks (DART): Evaluation in Socially Assistive Robot-Guided Cognitive Behavioral Therapy Exercises | Mina Kian et al. | [2609.12349](https://arxiv.org/abs/2609.12349) | [Details](papers/09-safety-and-human-robot-interaction/2609.12349-dart-a-deployable-architecture-for-robot-mediated-tasks.md) |
@@ -178,7 +178,7 @@ Papers: **100**
 
 ### 10. Multi-Robot Systems (`10-multi-robot-systems`, 10 papers)
 
-| Year | Title | Authors | arXiv ID | Details |
+| Year | Title | Author | arXiv ID | Details |
 |---|---|---|---|---|
 | 2026 | A Practical Framework of Key Performance Indicators for Multi-Robot Lunar and Planetary Field Tests | Julia Richter et al. | [2601.20529](https://arxiv.org/abs/2601.20529) | [Details](papers/10-multi-robot-systems/2601.20529-a-practical-framework-of-key-performance-indicators-for-mult.md) |
 | 2026 | Learning Multi-Agent Task Assignment and Navigation in the Factory: from Simulation to Real Robots | Abdalwhab Bakheet Mohamed Abdalwhab et al. | [2609.14567](https://arxiv.org/abs/2609.14567) | [Details](papers/10-multi-robot-systems/2609.14567-learning-multi-agent-task-assignment-and-navigation-in-the-f.md) |

@@ -1,55 +1,55 @@
-# 領域定義 (taxonomy)
+# Domain definitions (taxonomy)
 
-各論文は primary domain を1つだけ持ち、配置先は `papers/<domain>/` とする。
-primary domain は「論文の主貢献が、どの課題・領域を対象とするか」で決める。
-横断的なテーマ（survey, case-study 等）はディレクトリではなく `tags` で表す。
+Each paper has exactly one primary domain, and its placement is `papers/<domain>/`.
+The primary domain is decided by "which problem/domain the paper's main contribution targets."
+Cross-cutting themes (survey, case-study, etc.) are represented by `tags`, not by directories.
 
-## primary domain の決定規則
+## Rules for deciding the primary domain
 
-1. ロボットの能力・作業課題が主対象なら `02`〜`06` および `10` の該当領域を選ぶ。
-2. 汎用モデル・基盤能力（VLA、world model 等）そのものが主貢献なら `07`、知覚・状態推定が中心なら `02` とする。特定作業の実機成功が中心であれば、その作業の領域（`03`〜`06` 等）を優先し、手法は `tags` で表す。
-3. sim-to-real 転移や実機学習の基盤（テレオペレーション、模倣学習データ等）が中心なら `08`。
-4. 物理安全・人間との協調が中心なら `09`。ただし特定作業の安全性検証は、その作業の領域を優先し、安全面は `tags` で表す。
-5. ドメインをまたぐ総論・分類・ロードマップの整理が主貢献なら `01-foundations`。
-6. 特定産業の業務プロセスへの組み込み・導入実証が主貢献なら、領域によらず対象外とする（本リポジトリではロボット能力・検証自体が中心のもののみ扱う）。
+1. If a robot capability or work task is the main subject, choose the corresponding domain among `02` to `06` and `10`.
+2. If a general-purpose model or foundation capability itself (VLA, world model, etc.) is the main contribution, use `07`; if perception or state estimation is central, use `02`. If success on a real robot for a specific task is central, prioritize the domain of that task (`03` to `06`, etc.) and represent the method in `tags`.
+3. If sim-to-real transfer or foundations for real-robot learning (teleoperation, imitation-learning data, etc.) are central, use `08`.
+4. If physical safety or collaboration with humans is central, use `09`. However, for safety verification of a specific task, prioritize that task's domain and represent the safety aspect in `tags`.
+5. If the main contribution is a cross-domain survey, classification, or roadmap organization, use `01-foundations`.
+6. If embedding into, or a deployment demonstration for, a specific industry's business processes is the main contribution, exclude it regardless of domain (this repository handles only work whose focus is robot capability or verification itself).
 
-| dir | 領域 | 対象とする課題 | 対象外の境界例 |
+| dir | Domain | Problems targeted | Boundary examples excluded |
 |---|---|---|---|
-| `01-foundations` | Foundations and Surveys | ドメインをまたぐサーベイ、能力・課題の分類体系、ロードマップ、実機検証事例の整理 | 特定能力・課題の手法提案（該当領域へ）、産業導入フレームワークが主貢献のもの |
-| `02-perception-and-world-models` | Perception and World Models | ロボット向け知覚、3Dシーン理解、物理世界モデル、状態推定・自己位置推定 | ロボットと結びつかない汎用視覚モデル、シミュレーションのみの知覚ベンチマーク |
-| `03-manipulation-and-grasping` | Manipulation and Grasping | 把持、ピック＆プレース、器用な操作、両腕操作などの実機マニピュレーション | シミュレーションのみの操作学習、汎用ポリシー学習そのものが主貢献のもの（`07`） |
-| `04-locomotion-and-humanoids` | Locomotion and Humanoids | 歩行・走行、二足／四足ロボット、ヒューマノイドの全身制御と実機移動 | シミュレーションのみの歩行学習（実機転移検証を伴うものは `08`） |
-| `05-navigation-and-mobile-robots` | Navigation and Mobile Robots | 屋内・屋外の移動自律、SLAM、経路計画、移動マニピュレーション | 道路交通の自動運転そのもの、シミュレーションのみの経路計画ベンチマーク |
-| `06-aerial-underwater-field-robots` | Aerial, Underwater, and Field Robots | ドローン・水中ロボット、農業・建設・災害現場等の屋外フィールドロボット | 農業・建設等の業務プロセス／導入成果が主貢献のもの、シミュレーションのみの飛行制御 |
-| `07-vision-language-action` | Vision-Language-Action Models | 汎用ロボットポリシー、VLAモデル、実機での汎化・言語指示追従の評価 | シミュレーションのみの汎化評価、ロボットと結びつかないマルチモーダル基盤モデル |
-| `08-sim-to-real-and-robot-learning` | Sim-to-Real and Robot Learning | sim-to-real転移、ドメインランダム化、模倣学習・実機学習のデータ基盤、テレオペレーション | 実機転移検証のないシミュレーション内学習のみ、汎用MLの実験管理・運用 |
-| `09-safety-and-human-robot-interaction` | Safety and Human-Robot Interaction | 物理安全、衝突回避、人間との協調・インタラクション、受容性・信頼性の実機／フィールド評価 | 特定作業の安全性検証（その作業の領域を優先）、情報エージェントの安全・準拠 |
-| `10-multi-robot-systems` | Multi-Robot Systems | 複数ロボットの協調制御・分散意思決定、群ロボットの実機実験・展開 | 情報空間内のマルチエージェント（LLM等）、シミュレーションのみの群制御ベンチマーク |
+| `01-foundations` | Foundations and Surveys | Cross-domain surveys, taxonomies of capabilities and tasks, roadmaps, organization of real-robot verification cases | Method proposals for a specific capability/task (to the relevant domain); work whose main contribution is an industry adoption framework |
+| `02-perception-and-world-models` | Perception and World Models | Robot perception, 3D scene understanding, physical world models, state estimation and self-localization | General-purpose vision models not tied to robots, simulation-only perception benchmarks |
+| `03-manipulation-and-grasping` | Manipulation and Grasping | Real-robot manipulation such as grasping, pick-and-place, dexterous manipulation, and bimanual operation | Simulation-only manipulation learning; work whose main contribution is general-purpose policy learning itself (`07`) |
+| `04-locomotion-and-humanoids` | Locomotion and Humanoids | Walking/running, bipedal/quadruped robots, whole-body control of humanoids and real-robot locomotion | Simulation-only locomotion learning (work with real-robot transfer verification belongs in `08`) |
+| `05-navigation-and-mobile-robots` | Navigation and Mobile Robots | Indoor/outdoor locomotion autonomy, SLAM, path planning, mobile manipulation | Road-traffic autonomous driving itself, simulation-only path-planning benchmarks |
+| `06-aerial-underwater-field-robots` | Aerial, Underwater, and Field Robots | Drones/underwater robots, outdoor field robots in agriculture, construction, disaster sites, etc. | Work whose main contribution is business processes/deployment outcomes in agriculture, construction, etc., simulation-only flight control |
+| `07-vision-language-action` | Vision-Language-Action Models | General-purpose robot policies, VLA models, evaluation of generalization and language-instruction following on real robots | Simulation-only generalization evaluation, multimodal foundation models not tied to robots |
+| `08-sim-to-real-and-robot-learning` | Sim-to-Real and Robot Learning | sim-to-real transfer, domain randomization, data foundations for imitation learning and real-robot learning, teleoperation | Learning solely within simulation without real-robot transfer verification, general ML experiment management/operations |
+| `09-safety-and-human-robot-interaction` | Safety and Human-Robot Interaction | Physical safety, collision avoidance, collaboration/interaction with humans, real-robot/field evaluation of acceptance and trust | Safety verification for a specific task (prioritize that task's domain), safety/compliance of information agents |
+| `10-multi-robot-systems` | Multi-Robot Systems | Coordinated control and distributed decision-making of multiple robots, real-robot experiments/deployment of swarm robots | Multi-agent systems in information space (LLMs, etc.), simulation-only swarm-control benchmarks |
 
-## タグ一覧（横断テーマ）
+## Tag list (cross-cutting themes)
 
 `survey`, `case-study`, `field-study`, `real-robot-evaluation`, `sim-to-real`, `imitation-learning`, `reinforcement-learning`, `vision-language-action`, `world-model`, `teleoperation`, `manipulation`, `grasping`, `locomotion`, `humanoid`, `navigation`, `multi-robot`, `human-robot-interaction`, `safety`, `digital-twin`, `foundation-model`
 
-## `robot_type`（frontmatter）の分類
+## Classification for `robot_type` (frontmatter)
 
-`docs/taxonomy.md` の分類から1つ（複数種別にまたがる場合は `cross-cutting`）。
+Choose one from the classification in `docs/taxonomy.md` (if spanning multiple types, use `cross-cutting`).
 
-論文の主対象ロボット種別を1つ入れる。複数種別にまたがる研究は `cross-cutting`、いずれでもない場合は `other` とする。
+Enter one value for the paper's main target robot type. For research spanning multiple types, use `cross-cutting`; if none applies, use `other`.
 
 `manipulator`, `humanoid`, `legged-robot`, `mobile-robot`, `aerial-robot`, `underwater-robot`,
 `vehicle`, `multi-robot`, `cross-cutting`, `other`
 
 
-## `evidence_setting`（frontmatter）の分類
+## Classification for `evidence_setting` (frontmatter)
 
-`docs/taxonomy.md` の分類から1つ（abs／本文で確認できた範囲のみ。未確認は推測しない）。
+Choose one from the classification in `docs/taxonomy.md` (only within the range confirmed in the abs page/full text; do not guess anything unconfirmed).
 
-検証環境を1つ入れる。複数環境にまたがる研究は `cross-cutting`、サーベイ・分析論文は `survey-or-analysis` とする。
+Enter one verification environment. For research spanning multiple environments, use `cross-cutting`; for surveys and analysis papers, use `survey-or-analysis`.
 
 `real-robot-lab`, `field-deployment`, `validated-transfer`, `survey-or-analysis`, `cross-cutting`
 
 
-## 領域の新設・変更
+## Creating or changing domains
 
-- 新領域は「同種の論文が複数あり、タグでは表現できない」場合のみ本ファイルに定義して新設する。
-- 一度論文を配置した領域名は変更しない（変更する場合は全ファイルの移設と frontmatter 更新を同時に行う）。
+- Define and create a new domain in this file only when "there are multiple papers of the same kind and they cannot be represented by tags."
+- Do not change a domain name once papers have been placed in it (if changing it, move all files and update the frontmatter at the same time).

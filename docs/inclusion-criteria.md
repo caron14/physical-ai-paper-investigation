@@ -1,54 +1,55 @@
-# 採用基準 (inclusion criteria)
+# Inclusion criteria
 
-## 必須条件（すべて満たすもののみ登録する）
+## Mandatory conditions (register only papers meeting all of them)
 
-1. **arXiv 論文である**：`https://arxiv.org/abs/<id>` で実在を確認でき、誰でもアクセス可能である。
-2. **Physical AI が主テーマである**：物理環境で動作するロボット／具身システム（実機ロボット、ドローン、モバイルロボット等）を対象とし、実機評価・実世界展開・実証された sim-to-real 転移のいずれかによる検証を伴う研究のみ。シミュレーションのみのベンチマーク／性能評価は、実機検証への接続が確認できない限り対象外。
-- **実機証跡がある**：実ロボットでの評価、実世界（フィールド）展開、または実機で検証された sim-to-real 転移のいずれかが要約（必要に応じて本文）で確認できること。シミュレーションのみの主張は対象としない（サーベイは、実機検証の事例・知見を整理している場合に限り `01-foundations` として対象とする）。
-  - **物理システムを対象とする**：実際のロボット、ドローン、車両等の具身システムが物理環境で動作する研究であること。情報空間内のエージェントのみを対象とする研究は含まない。
-3. **重複しない**：同じ `arxiv_id` が `papers/index.yaml` に既に存在しない。
+1. **It is an arXiv paper**: its existence can be confirmed at `https://arxiv.org/abs/<id>` and it is accessible to anyone.
+2. **Physical AI is the main theme**: only research targeting robots/embodied systems that operate in physical environments (real robots, drones, mobile robots, etc.) and accompanied by verification through real-robot evaluation, real-world deployment, or demonstrated sim-to-real transfer. Simulation-only benchmarks/performance evaluations are out of scope unless a connection to real-robot verification can be confirmed.
+- **There is evidence on a real robot**: evaluation on a real robot, real-world (field) deployment, or sim-to-real transfer verified on a real robot can be confirmed in the abstract (and, if necessary, the full text). Claims based solely on simulation are not eligible (surveys are eligible as `01-foundations` only when they organize cases/findings of real-robot verification).
+  - **It targets a physical system**: the research concerns an embodied system such as an actual robot, drone, or vehicle operating in a physical environment. Research targeting only agents in information space is not included.
+3. **It is not a duplicate**: the same `arxiv_id` does not already exist in `papers/index.yaml`.
 
-## 「Physical AI」の扱い
+## Handling of "Physical AI"
 
-物理環境を感知し、物理的な行動を起こす具身システム（ロボット、ドローン、移動体等）を対象とする研究をいう。
-シミュレーションは学習・評価の手段としては含み得るが、採用には実機での評価、実世界展開、
-または実機で検証された sim-to-real 転移の確認を要する。要約に「実機で検証」と読み取れる記載がない場合に
-転移成功を推測しない。検証環境は frontmatter の `evidence_setting` に記録し、未確認の場合はその旨を明記する。## チェックリスト（abs ページのタイトル・要約で判定する。必要に応じて本文も確認する）
+Refers to research targeting embodied systems (robots, drones, moving bodies, etc.) that perceive a physical environment and take physical actions.
+Simulation may be included as a means of learning/evaluation, but inclusion requires confirmation of real-robot evaluation, real-world deployment, or sim-to-real transfer verified on a real robot. Do not infer transfer success when the abstract contains no statement that can be read as "verified on a real robot." Record the verification environment in the frontmatter `evidence_setting`, and state explicitly when it is not confirmed.
 
-- [ ] 貢献の中心は、Physical AI か／実機証跡があるかことか？
-- [ ] 対象とする課題・業務・システムが具体的に特定されているか？
-- [ ] 単なる適用事例（別の主題の手法を当てはめただけ）ではないか？
-- [ ] 実機評価・実世界展開・実機で検証された sim-to-real 転移のいずれかがあるか？
-- [ ] 評価対象のハードウェア・環境・タスクが特定できるか？
-- [ ] シミュレーションのみの結果で完結していないか？（sim-to-real の主張には実機結果の有無を確認する）
-- [ ] 対象ロボット種別（`robot_type`）と検証環境（`evidence_setting`）を1つずつ特定できるか？
+## Checklist (judge using the title and abstract on the abs page; check the full text if necessary)
 
-## 除外例
+- [ ] Is the center of the contribution Physical AI / does it have real-robot evidence?
+- [ ] Are the problem, business task, or system targeted specifically identified?
+- [ ] Is it not merely an application case (simply applying a method from another topic)?
+- [ ] Is there real-robot evaluation, real-world deployment, or sim-to-real transfer verified on a real robot?
+- [ ] Can the hardware, environment, and task being evaluated be identified?
+- [ ] Is it not complete with simulation-only results? (For sim-to-real claims, check whether real-robot results are present.)
+- [ ] Can one robot type (`robot_type`) and one verification environment (`evidence_setting`) be identified?
 
-- 主テーマに該当しないもの（モデルや手法そのものの改善が主目的で、運用・ライフサイクルへの貢献がないもの）
-- 特定ドメインの予測タスクに手法を使っただけで、対象テーマとしての貢献がないもの
-- arXiv 以外の会議・ジャーナル・企業ブログ・ホワイトペーパー（オープンアクセスでも対象外）
-- 実機検証・実機への転移検証を伴わないシミュレーションのみのベンチマーク／手法提案
-- 情報空間内のエージェントのみを対象とし、物理システムを操作しないもの
-- 特定産業の業務プロセスへの組み込み・導入実証が主貢献のもの
-- ロボットと結びつかない汎用モデル（画像・言語等）の精度改善のみのもの
-- 実機と結びつかない VR／ゲーム環境のみでの評価
-- 実機での検証事例を整理していない展望・意見のみの論文
+## Exclusion examples
 
-## 検索式の例（Scout の起点）
+- Work that does not match the main theme (improvement of a model or method itself is the main purpose, with no contribution to operations/lifecycle)
+- Work that merely applies a method to a prediction task in a specific domain, with no contribution as the target theme
+- Conferences, journals, corporate blogs, and white papers other than arXiv (out of scope even if open access)
+- Simulation-only benchmarks/method proposals without real-robot verification or transfer-to-real-robot verification
+- Work targeting only agents in information space and not operating a physical system
+- Work whose main contribution is embedding into, or a deployment demonstration for, a specific industry's business processes
+- Work consisting only of accuracy improvements to general-purpose models (image, language, etc.) not tied to robots
+- Evaluation only in VR/game environments not connected to a real robot
+- Papers consisting only of outlook/opinion that do not organize real-robot verification cases
 
-arXiv 上で次を組み合わせて検索し、abs ページで上記チェックを行う。
-機械的回収には `scripts/arxiv_search.py`（arXiv API）も使える（`docs/execution.md` 参照）。
-その結果は候補であり、abs ページでの検証と上記チェックリストの判定を経てから採用する。
+## Example search queries (starting point for Scout)
 
-- 主題の核：`all:"physical AI"`, `all:"vision-language-action"`, `all:"robot foundation model"` に実機文脈の修飾語（`real robot`, `hardware`, `field test`, `deployment` 等）を組み合わせる
-- 領域別：領域ごとの推奨クエリは `docs/execution.md` の Scout 割当表を参照
+Combine the following to search arXiv, and run the above checklist on the abs page.
+Mechanical collection can also use `scripts/arxiv_search.py` (arXiv API) (see `docs/execution.md`).
+The results are candidates; adopt a paper only after verification on the abs page and judgment using the above checklist.
 
-## 検証環境の扱い
+- Core of the topic: combine `all:"physical AI"`, `all:"vision-language-action"`, `all:"robot foundation model"` with real-robot-context modifiers (`real robot`, `hardware`, `field test`, `deployment`, etc.)
+- By domain: see the Scout assignment table in `docs/execution.md` for recommended queries by domain
 
-論文ごとに検証環境（実験室での実機評価、フィールド展開、検証済み sim-to-real 転移等）が異なる場合がある。
-frontmatter や本文では、abs／本文で確認できた範囲のみを `evidence_setting` やタグの根拠とし、
-シミュレーション結果と実機結果は区別して書く。未確認の場合はその旨を明記する。## ライセンスについて
+## Handling of verification environments
 
-arXiv 公開は「誰でも読める」ことを意味するが、再配布ライセンスは論文ごとに異なる。
-本リポジトリは本文・PDFを同梱せずリンクのみを記録するため、この問題を回避している。
+Verification environments may differ by paper (real-robot evaluation in a laboratory, field deployment, verified sim-to-real transfer, etc.).
+In frontmatter and body text, base `evidence_setting` and tags only on what can be confirmed in the abs page/full text, and distinguish simulation results from real-robot results. If not confirmed, state that explicitly.
+
+## About licensing
+
+arXiv publication means "anyone can read it," but redistribution licenses differ by paper.
+This repository avoids this problem by not bundling full texts/PDFs and recording only links.

@@ -1,13 +1,13 @@
 ---
-description: Subagent を最大並列で起動し、Physical AI 論文（arXiv のみ）を調査・登録する
+description: Launch Subagents with maximum parallelism to investigate and register Physical AI papers (arXiv only)
 ---
 
-docs/execution.md の Wave 構成に厳密に従い、Physical AI 論文の並列調査を実行してください。
-$1 は「1領域あたりの目標件数」（空欄なら 5）。助手はメインセッションの Orchestrator として振る舞い、このコマンドを子セッションに委譲しないでください。
+Follow the Wave structure in docs/execution.md strictly, and run a parallel investigation of Physical AI papers.
+$1 is the "target count per domain" (5 if blank). Act as the Orchestrator in the main session, and do not delegate this command to a child session.
 
-手順:
-1. docs/execution.md の Scout 割当表に従い、10領域 × 2角度 = 20 Scout（physical-scout 相当の general subagent）を同時に起動する。各 Scout には docs/prompts/scout.md の雛形へ割当パラメータを埋めた自己完結プロンプトと、目標（採用候補 $1 件 + 予備 3 件以上）を渡す。
-2. 全 Scout の返却を待ち、working/runs/<run-id>/candidates.yaml に集約して重複排除・採用判定を行う（台帳の作成は Orchestrator のみ）。
-3. 採用候補を1エージェント3件にバッチ化し、Researcher subagent 群を並列起動する。割当IDと出力パスは台帳で固定し、各 Researcher は docs/prompts/researcher.md に従って割り当て分だけを執筆する。却下時は予備候補で補充する。
-4. 執筆完了分を領域ごとに Verifier subagent へ並列で検証させる（docs/prompts/verifier.md）。差戻し分は最大2周まで再割当する。
-5. 最後に /physical-aggregate 相当の集約（scripts/build_index.py + scripts/validate.py）を実行し、結果（領域別件数・却下・差戻し件数）を報告する。
+Procedure:
+1. Following the Scout assignment table in docs/execution.md, launch 20 Scouts (10 domains x 2 angles = 20; general subagents equivalent to physical-scout) simultaneously. Pass each Scout a self-contained prompt made by filling in the assignment parameters of the template in docs/prompts/scout.md, plus the target (accepted candidates $1 + at least 3 reserves).
+2. Wait for all Scouts to return, aggregate them into working/runs/<run-id>/candidates.yaml, and perform deduplication and adoption judgment (only the Orchestrator creates the ledgers).
+3. Batch adopted candidates into groups of 3 papers per agent, and launch Researcher subagents in parallel. Fix assignment IDs and output paths in the ledger, and have each Researcher write only its assigned items following docs/prompts/researcher.md. On rejection, replenish from reserves.
+4. Have Verifier subagents verify the completed writing in parallel by domain (docs/prompts/verifier.md). Reassign returned items up to 2 rounds.
+5. Finally, run aggregation equivalent to /physical-aggregate (scripts/build_index.py + scripts/validate.py), and report the results (counts by domain, numbers rejected and returned).

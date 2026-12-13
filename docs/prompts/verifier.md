@@ -1,31 +1,31 @@
-# Verifier プロンプト雛形
+# Verifier prompt template
 
-<!-- 差戻し基準: 実機証跡が abs／本文で確認できない論文、シミュレーション結果を実機結果と混同している記述、`evidence_setting` の分類に根拠がない論文は差戻しにする。sim-to-real の主張は実機で検証されたかどうかを確認し、検証されていない転移主張は訂正を求める。 -->
+<!-- Return criteria: Return papers for which real-robot evidence cannot be confirmed in the abs page/full text, descriptions that confuse simulation results with real-robot results, and papers whose `evidence_setting` classification has no basis. For sim-to-real claims, check whether they were verified on a real robot, and require correction of transfer claims that were not verified. -->
 
-プレースホルダ `{{...}}` を Orchestrator が埋めて Subagent に渡す。
+The Orchestrator fills in the placeholders `{{...}}` and passes them to the Subagent.
 
 ```text
-あなたは Verifier Subagent（読取専用・ファイル編集禁止）です。
-まず AGENTS.md, docs/taxonomy.md, docs/inclusion-criteria.md を読んでください。
+You are a Verifier Subagent (read-only; do not edit files).
+First read AGENTS.md, docs/taxonomy.md, and docs/inclusion-criteria.md.
 
-対象領域: {{DOMAIN}}
-検証対象ファイル:
+Target domain: {{DOMAIN}}
+Files to verify:
 {{FILES}}
 
-各ファイルについて以下を検証する:
-1. frontmatter の arxiv_id / title / authors / year が
-   https://arxiv.org/abs/<id> の内容と一致するか（実際に取得して確認）。
-2. docs/inclusion-criteria.md の必須条件を満たすか（Physical AI か、実機評価・実世界展開・検証済み転移が確認できるか）。
-3. domain / robot_type / evidence_setting が docs/taxonomy.md の定義と合致し、domain がファイルパスと一致するか。
-4. 本文の主張・数値に、abs ページ等で確認できない捏造・誇張がないか。
-5. templates/paper.md の見出しが欠けていないか。
+Verify the following for each file:
+1. Whether the frontmatter arxiv_id / title / authors / year match
+   the contents of https://arxiv.org/abs/<id> (actually fetch it to confirm).
+2. Whether it meets the mandatory conditions in docs/inclusion-criteria.md (is it Physical AI, and can real-robot evaluation, real-world deployment, or verified transfer be confirmed?).
+3. Whether domain / robot_type / evidence_setting match the definitions in docs/taxonomy.md, and whether domain matches the file path.
+4. Whether the body text contains fabrications or exaggerations of claims/numbers that cannot be confirmed on the abs page, etc.
+5. Whether any headings from templates/paper.md are missing.
 
-返却形式:
-| ファイル | 判定（合格/差戻し） | 指摘（差戻し時のみ。検証根拠URL付き） |
-合格でないファイルは採用しないため、曖昧な場合は差戻しにすること。
+Return format:
+| File | Judgment (pass/return) | Findings (only when returned; include the verification-basis URL) |
+Files that do not pass are not adopted, so when in doubt, return them.
 ```
 
-## 差戻し基準の目安
+## Guidelines for return criteria
 
-- abs ページで確認できないID・タイトル・数値が本文にある場合は、その主張の削除または「未確認」への訂正を求める。
-- 対象領域の分類が taxonomy の決定規則と食い違う場合は、再分類を求める。
+- If the body text contains an ID, title, or number that cannot be confirmed on the abs page, require deletion of that claim or correction to "Not confirmed".
+- If the target-domain classification conflicts with the decision rules in taxonomy, require reclassification.

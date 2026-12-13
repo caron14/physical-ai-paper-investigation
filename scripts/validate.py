@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""papers/**/*.md の整合性検証: 必須項目 / arXiv ID 重複 / domain とパス一致 / URL 形式。"""
+"""Validate consistency of papers/**/*.md: required fields / duplicate arXiv IDs / domain-path agreement / URL format."""
 from __future__ import annotations
 
 import re
@@ -21,29 +21,29 @@ def main() -> int:
         path = p["_path"]
         for field in REQUIRED_FIELDS:
             if not p.get(field):
-                errors.append(f"{path}: frontmatter に必須項目 {field} がありません")
+                errors.append(f"{path}: required frontmatter field {field} is missing")
         arxiv_id = p.get("arxiv_id", "")
         if arxiv_id and not ARXIV_ID_RE.match(arxiv_id):
-            errors.append(f"{path}: arxiv_id の形式が不正です: {arxiv_id}")
+            errors.append(f"{path}: arxiv_id format is invalid: {arxiv_id}")
         if arxiv_id in seen and arxiv_id:
-            errors.append(f"{path}: arxiv_id {arxiv_id} が重複しています（既登録: {seen[arxiv_id]}）")
+            errors.append(f"{path}: duplicate arxiv_id {arxiv_id} (already registered: {seen[arxiv_id]})")
         if arxiv_id:
             seen[arxiv_id] = path
         domain = p.get("domain", "")
         if domain and domain not in DOMAINS:
-            errors.append(f"{path}: 未定義の domain です: {domain}")
+            errors.append(f"{path}: undefined domain: {domain}")
         if domain != p["_file_domain"]:
-            errors.append(f"{path}: domain({domain}) と配置ディレクトリ({p['_file_domain']}) が一致しません")
+            errors.append(f"{path}: domain ({domain}) does not match placement directory ({p['_file_domain']})")
         expected_url = f"https://arxiv.org/abs/{arxiv_id}"
         if p.get("url") and p["url"] != expected_url:
-            errors.append(f"{path}: url が {expected_url} と一致しません: {p['url']}")
+            errors.append(f"{path}: url does not match {expected_url}: {p['url']}")
 
     if errors:
-        print("検証エラー:")
+        print("Validation errors:")
         for e in errors:
             print(f"  - {e}")
         return 1
-    print(f"OK: {len(papers)}件の論文ファイルを検証しました（重複なし・必須項目充足）")
+    print(f"OK: validated {len(papers)} paper files (no duplicates, required fields satisfied)")
     return 0
 
 

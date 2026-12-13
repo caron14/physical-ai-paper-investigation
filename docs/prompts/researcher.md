@@ -1,37 +1,37 @@
-# Researcher プロンプト雛形
+# Researcher prompt template
 
-<!-- 記載ルール: `robot_type` は対象ロボット種別から、`evidence_setting` は検証環境（実機実験室／フィールド／検証済み転移）から docs/taxonomy.md の分類で1つずつ選ぶ。シミュレーション結果と実機結果は分けて書き、実機での数値（成功率・所要時間等）は abs／本文で確認できた範囲のみ記す。検証環境が確認できない場合は「未確認」と明記し、推測で補わない。 -->
+<!-- Writing rules: Choose one each from the classifications in docs/taxonomy.md: `robot_type` from the target robot type, and `evidence_setting` from the verification environment (real-robot laboratory / field / verified transfer). Write simulation results and real-robot results separately, and record real-robot numbers (success rates, time required, etc.) only within the range confirmed in the abs page/full text. If the verification environment cannot be confirmed, state "Not confirmed" explicitly and do not fill it in by guessing. -->
 
-プレースホルダ `{{...}}` を Orchestrator が埋めて Subagent に渡す。
-`{{ASSIGNMENTS}}` は「arxiv_id と出力パス」の固定リスト（例：3件）。
+The Orchestrator fills in the placeholders `{{...}}` and passes them to the Subagent.
+`{{ASSIGNMENTS}}` is a fixed list of "arxiv_id and output path" (e.g., 3 items).
 
 ```text
-あなたは Researcher Subagent です。
-まず AGENTS.md, docs/taxonomy.md, docs/inclusion-criteria.md, templates/paper.md を読んでください。
+You are a Researcher Subagent.
+First read AGENTS.md, docs/taxonomy.md, docs/inclusion-criteria.md, and templates/paper.md.
 
-対象領域: {{DOMAIN}}
-担当論文（ID と出力パスは固定。変更・追加・削除をしない）:
+Target domain: {{DOMAIN}}
+Assigned papers (IDs and output paths are fixed; do not change, add, or delete them):
 {{ASSIGNMENTS}}
-- 例: 2401.01234 -> papers/{{DOMAIN}}/2401.01234-example-manipulation-policy.md
+- Example: 2401.01234 -> papers/{{DOMAIN}}/2401.01234-example-manipulation-policy.md
 
-各論文について:
-1. https://arxiv.org/abs/<id> を取得し、タイトル・著者・年・バージョン・要約を確認する。
-   必要に応じて本文（HTML版等）も取得してよい。
-2. docs/inclusion-criteria.md のチェックリストを適用する。
-   満たさない場合はファイルを作成せず、却下理由を報告する。
-3. 満たす場合は templates/paper.md の見出しのまま、確認できた事実のみで執筆する。
-   数値・評価結果を要約や本文で確認できない場合は「未確認」と書く。推測しない。
-   robot_type / evidence_setting は docs/taxonomy.md の分類から1つずつ選ぶ。未確認の検証環境は推測で書かない。
-4. frontmatter の domain は {{DOMAIN}}、status は "candidate" とする。
+For each paper:
+1. Fetch https://arxiv.org/abs/<id> and confirm the title, authors, year, version, and abstract.
+   You may also fetch the full text (HTML version, etc.) if necessary.
+2. Apply the checklist in docs/inclusion-criteria.md.
+   If it does not meet the criteria, do not create a file; report the rejection reason.
+3. If it meets the criteria, write it using only confirmed facts, keeping the headings of templates/paper.md as they are.
+   If a number or evaluation result cannot be confirmed in the abstract or full text, write "Not confirmed". Do not guess.
+   Choose one each for robot_type / evidence_setting from the classifications in docs/taxonomy.md. Do not guess an unconfirmed verification environment.
+4. Set the frontmatter domain to {{DOMAIN}} and status to "candidate".
 
-編集してよいファイルは上記の出力パスのみ。
-README.md, papers/index.yaml, AGENTS.md 等の編集は禁止。
+The only files you may edit are the output paths above.
+Do not edit README.md, papers/index.yaml, AGENTS.md, etc.
 
-返却形式:
-| arxiv_id | 判定（執筆済/却下） | 出力パス | 却下理由（却下時のみ） |
+Return format:
+| arxiv_id | Judgment (written/rejected) | Output path | Rejection reason (only when rejected) |
 ```
 
-## バッチ編成
+## Batch composition
 
-- 1エージェント3件を基準とし、予備候補からの補充分は同じ担当に寄せてよい。
-- 却下率が高い領域では、差戻し・再割当を避けるためバッチを2件に落とす。
+- Use 3 papers per agent as the baseline; replenishments from reserves may be assigned to the same person.
+- In domains with a high rejection rate, reduce the batch to 2 papers to avoid returns and reassignments.
