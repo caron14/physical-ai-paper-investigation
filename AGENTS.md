@@ -37,9 +37,8 @@
 - `/physical-investigate <1領域あたり目標件数>` — 並列調査全体の起動（`.opencode/commands/physical-investigate.md`）
 - `/physical-aggregate` — index.yaml / README 論文リストの再生成と検証（`.opencode/commands/physical-aggregate.md`）
 
-## 6. 姉妹リポジトリとの境界
+## 6. 対象範囲の境界
 
-- 姉妹リポジトリとの境界は次のとおり。
-- 汎用MLの運用・ライフサイクル管理（MLOps／LLMOps）や、特定産業の業務プロセスへの組み込み実証（Agentic AIの産業利用）が主テーマの論文は、それぞれ `../mlops-paper-investigation`、`../agentic-ai-industry-paper-investigation` 側で扱う。
-- 本リポジトリに登録するのは、ロボット／具身システムの能力自体、または実機での検証・展開そのものが主貢献の研究に限る。製造・農業・建設等の現場は対象となり得るが、中心が業務成果・導入知見の場合は姉妹repo側（agentic）を優先する。
+- 汎用MLの運用・ライフサイクル管理（MLOps／LLMOps）や、特定産業の業務プロセスへの組み込み実証（Agentic AIの産業利用）が主テーマの論文は対象外とする。
+- 本リポジトリに登録するのは、ロボット／具身システムの能力自体、または実機での検証・展開そのものが主貢献の研究に限る。製造・農業・建設等の現場は対象となり得るが、中心が業務成果・導入知見の場合は対象外とする。
 
