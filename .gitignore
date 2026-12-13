@@ -1,0 +1,9 @@
+# 調査実行時の中間ファイル（候補台帳・割当表）はコミットしない
+working/
+__pycache__/
+
+# OS・環境固有ファイル・シークレット
+.DS_Store
+.env
+.env.*
+!.env.example
